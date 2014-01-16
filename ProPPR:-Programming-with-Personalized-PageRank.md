@@ -1,9 +1,0 @@
-# Publications
-
-* [Programming with Personalized PageRank: A Locally Groundable First-Order Probabilistic Logic]
-(http://www.cs.cmu.edu/~wcohen/postscript/cikm-2013-proppr.pdf) CIKM-2013, Honorable Mention for Best Paper
-
-# Beyond the README
-
-* Concepts: What's a logic program? What's a graph? What's being learned? What are the features?
-* Best Practices: How do I build a good dataset?
