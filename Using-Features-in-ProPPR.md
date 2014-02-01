@@ -4,15 +4,14 @@ Because features are goals, they can have arguments (variables) in them when you
 
 For example, this fails:
 
-`per_cities_of_residence(X,Y) :- entityInDocSent(X,A),hasEntityInDocSent(A,Y) #f(Y) .`
+    per_cities_of_residence(X,Y) :- entityInDocSent(X,A),hasEntityInDocSent(A,Y) #f(Y) .
 
 because when the rule is used, spawning new goals "entityInDocSent(X,A)" and "hasEntityInDocSent(A,Y)", ProPPR must attach the feature f(Y). However, since Y is still a variable at that time, ProPPR cannot create a grounded feature. This causes the ProPPR to crash.
 
 Instead, do this:
 
-`per_cities_of_residence(X,Y) :- entityInDocSent(X,A),hasEntityInDocSent(A,Y),constraints(A,X,Y) .`
-
-`constraints(A,X,Y) :- #f(Y) .`
+    per_cities_of_residence(X,Y) :- entityInDocSent(X,A),hasEntityInDocSent(A,Y),constraints(A,X,Y) .
+    constraints(A,X,Y) :- #f(Y) .
 
 By chaining two rules together, we have written a program that waits until Y is bound to a value before assigning a feature associated with the value of Y. The goal `constraints(A,X,Y)`  will be expanded last (because it's at the end of the goal list for `per_cities_of_residence(X,Y)`), after a value for Y has been assigned by `hasEntityInDocSent(A,Y)`.
 
