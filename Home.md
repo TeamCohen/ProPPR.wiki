@@ -7,4 +7,5 @@
 ## Beyond the README
 
 * [Concepts](https://github.com/TeamCohen/ProPPR/wiki/Concepts): What's a logic program? What's a graph? What's being learned? What are the features?
+* [Using Features in ProPPR](https://github.com/TeamCohen/ProPPR/wiki/Using-Features-in-ProPPR): How to pair the right feature with the right program
 * [Best Practices](https://github.com/TeamCohen/ProPPR/wiki/Best-Practices): How do I build a good dataset?
