@@ -1,20 +1,22 @@
 ### Adding Arbitrary Variable Features to a Rule
-Strategy is to force *lazy-evaluation* of features.
 
-This fails:
+Because features are goals, they can have arguments (variables) in them when you declare them in a rules file. However, a feature must be fully grounded when it is used -- whatever variables are in the feature must have values already assigned to them in the head (left-hand side) of the rule. Thus, the best strategy is to write programs that force "lazy-evaluation" of features.
 
-per_cities_of_residence(X,Y) :- entityInDocSent(X,A),hasEntityInDocSent(A,Y) #f(Y) .
+For example, this fails:
 
-because when the rule component (Java object created for "per_cities_of_residence(X,Y)") is activated, which spawns new goals "entityInDocSent(X,A)" and "hasEntityInDocSent(A,Y)", the feature f(Y) will be instantiated. However, since Y will still be a variable, it will be impossible to create a concrete feature. This causes the ProPPR to crash.
+`per_cities_of_residence(X,Y) :- entityInDocSent(X,A),hasEntityInDocSent(A,Y) #f(Y) .`
 
-However, this works:
+because when the rule is used, spawning new goals "entityInDocSent(X,A)" and "hasEntityInDocSent(A,Y)", ProPPR must attach the feature f(Y). However, since Y is still a variable at that time, ProPPR cannot create a grounded feature. This causes the ProPPR to crash.
 
-per_cities_of_residence(X,Y) :- entityInDocSent(X,A),hasEntityInDocSent(A,Y),constraints(A,X,Y) .
-constraints(A,X,Y) :- #f(Y) .
+Instead, do this:
 
-because there are no features on "per_cities_of_residence(X,Y)", no features are created when it is expanded. The goal "constraints(A,X,Y)"  will be expanded last (because it's at the end of the goal list). When it is expanded, there will *already* be a constant value substituted in for Y, since there must have been a constant for Y to satisfy "hasEntityInDocSent(A,Y)", which is required before "constraints(A,X,Y)" could be attempted.
+`per_cities_of_residence(X,Y) :- entityInDocSent(X,A),hasEntityInDocSent(A,Y),constraints(A,X,Y) .`
 
-Moreover, since "constraints(A,X,Y)" has no premeses, it is always true. In this way, this pattern serves as a general method for generic feature-producing, which allows one to add arbitrary variable features to a rule.
+`constraints(A,X,Y) :- #f(Y) .`
+
+By chaining two rules together, we have written a program that waits until Y is bound to a value before assigning a feature associated with the value of Y. The goal `constraints(A,X,Y)`  will be expanded last (because it's at the end of the goal list for `per_cities_of_residence(X,Y)`), after a value for Y has been assigned by `hasEntityInDocSent(A,Y)`.
+
+Moreover, since "constraints(A,X,Y)" has no premises (the right hand side is empty), it is always true. In this way, this pattern serves as a general method for generic feature-producing, which allows one to add arbitrary variable features to a rule.
 
 ### Using Arbitrary Goal Predicates as Features
 The key is to get ProPPR to use interchangeable parts of rules as features and then learn which changeable parts are most effective.
