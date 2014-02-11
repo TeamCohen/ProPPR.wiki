@@ -12,4 +12,4 @@
 
 ## ProPPR Architecture and Specifications
 
-* [Feature Functions Spec] Internal specification of feature functions
+* [Feature Functions Spec](https://github.com/TeamCohen/ProPPR/wiki/Feature-Functions-Spec) Internal specification of feature functions
