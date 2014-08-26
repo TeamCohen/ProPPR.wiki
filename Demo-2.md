@@ -8,7 +8,7 @@ Before you do this walkthough, you should have ProPPR installed and on your Java
 
 #### A sample database
 
-_Inference_ with ProPPR is our name for using ProPPR to answer _queries_.  To answer queries, you need to supply a _database_, and you will also usually supply a set of _rules_.  To do inference, ProPPR uses something called a _prover_.  There are several implemented provers, with different pros and cons.  We're going to working with a smallish database which was produced from the classic [WebKB dataset](http://www.cs.cmu.edu/~webkb/).  Step one is to download [a copy of that database in the ProPPR format](http://www.cs.cmu.edu/~wcohen/proppr/webkb-full.graph), maybe with
+_Inference_ with ProPPR is our name for using ProPPR to answer _queries_.  To answer queries, you need to supply a _database_, and you will also usually supply a set of _rules_.  To do inference, ProPPR uses something called a _prover_.  There are several implemented provers, with different pros and cons.  We're going to working with a smallish database which was produced from the classic [WebKB dataset](http://www.cs.cmu.edu/~webkb/).  This dataset is based on a few thousand web pages, classified into categories like "course home page" or "department home page", which were crawled many years ago from some CS departments.  Step one is to download [a copy of that database in the ProPPR format](http://www.cs.cmu.edu/~wcohen/proppr/webkb-full.graph), maybe with
 
     % wget http://www.cs.cmu.edu/~wcohen/proppr/webkb-full.graph
 
@@ -32,6 +32,12 @@ you will see all the triples concerning the node r98, which look like this:
     linkTo  r237    r98
 
 Not to be too mysterious about this, r98 represents a web page, the hasTerm triples are stemmed versions of words extracted from that page, and the linkFrom triples is a hyperlink from r98 to another page, r237.  For every triple, there is an inverse of it (with the relation inDoc or linkTo, and the source and destination nodes swapped).  The purpose of storing both of these is that graph databases are indexed specially: ProPPR will be able to go quickly from a node (like r98) to nodes that it is directly connected (like r237, or the node for the word _algorithm_). 
+
+A little more exploration: we can find the most frequent terms in this dataset using:
+
+   % grep hasTerm webkb-full.graph | cut -f3 | sort | uniq -c | sort -nr | head -40
+
+and if we do, we'll see they are strings like "text", "server", "type", "html", "gmt", "content", and so on - uninformative terms that are probably taken from headers.
 
 #### Querying the database
 
@@ -98,3 +104,36 @@ and edit tutorial2.queries to contain
 and finally submit this command (making sure you modify the _--programFiles_ argument to include the new compiled rule you created):
 
      % java edu.cmu.ml.praprolog.QueryAnswerer --queries tutorial2.queries --output tutorial2.answers --programFiles webkb-full.graph:tutorial2.crules --prover ppr  
+
+which should give you output, in tutorial2.answers, something like the below.  In this case the rankings are a little more interesting.  For "databas", after we slog past the dozen or so most frequent terms, we get recognizable stems, like the stems for "computer science", "systems", and "department", which might be from department home pages; for "exam", we can recognize stems of "instructor", "office hours", "grade", and other course-related terms.
+
+    # proved 1      simword(databas,-1)     1426 msec
+    1       0.014081628776463089    -1=c[text]
+    2       0.014081628776463089    -1=c[server]
+    ...
+    11      0.012019056632918192    -1=c[comput]
+    12      0.011043926246969014    -1=c[scienc]
+    13      0.011034829093448897    -1=c[page]
+    14      0.010695982535238914    -1=c[nov]
+    15      0.010103870754654385    -1=c[univers]
+    16      0.00999472020313304     -1=c[home]
+    17      0.00952860240362735     -1=c[system]
+    18      0.008060673694055016    -1=c[depart]
+    19      0.007813967154745428    -1=c[research]
+    20      0.007640605114867448    -1=c[version]
+    21      0.007407893785288104    -1=c[ncsa]
+    ...
+    # proved 2      simword(exam,-1)        819 msec
+    ...
+    15      0.008826322452046495    -1=c[offic]
+    16      0.008814365300357042    -1=c[hour]
+    17      0.00845835624269028     -1=c[comput]
+    18      0.008348982179901694    -1=c[assign]
+    19      0.007929864414629046    -1=c[home]
+    20      0.007839277354855954    -1=c[instructor]
+    21      0.00777219391877796     -1=c[class]
+    22      0.00714994475489742     -1=c[grade]
+    23      0.006699516133144052    -1=c[fall]
+    24      0.006611328295957702    -1=c[program]
+    25      0.006547088944118696    -1=c[final]
+    ...
