@@ -33,9 +33,11 @@ Not to be too mysterious about this, r98 represents a web page, the hasTerm trip
 
 To submit some queries against this database, edit the file _tutorial1.queries_ to contain
 
-    linkFrom(r98,Parent)                                                            |
-    linkTo(r98,Child)                                                               |
-    hasTerm(r98,Stem)                                                               |
-    inDoc(databas,DocId)  
+    linkFrom(r98,Parent)
+    linkTo(r98,Child)
+    hasTerm(r98,Stem)
+    inDoc(databas,DocId)
 
-these      
+and use this command:
+
+    % java edu.cmu.ml.praprolog.QueryAnswerer --queries tutorial1.queries --output tutorial1.answers --programFiles webkb-full.graph --prover ppr  
