@@ -6,4 +6,4 @@ Before you do this walkthough, you should have ProPPR installed and on your Java
 
 ### Inference, Queries, Answers and Provers ###
 
-_Inference_ with ProPPR is our name for using ProPPR to answer _queries_.  To answer queries, you need to supply a _database_, and you will also usually supply a set of _rules_.  To do inference, ProPPR uses something called a _prover_.  There are several implemented provers, with different pros and cons.
+_Inference_ with ProPPR is our name for using ProPPR to answer _queries_.  To answer queries, you need to supply a _database_, and you will also usually supply a set of _rules_.  To do inference, ProPPR uses something called a _prover_.  There are several implemented provers, with different pros and cons.  We're going to working with a smallish database which was produced from the classic [WebKB dataset](http://www.cs.cmu.edu/~webkb/).  Step one is to download [a copy of that database in the ProPPR format](http://www.cs.cmu.edu/~wcohen/proppr/webkb-full.graph)
