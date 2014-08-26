@@ -137,3 +137,22 @@ which should give you output, in tutorial2.answers, something like the below.  I
     24      0.006611328295957702    -1=c[program]
     25      0.006547088944118696    -1=c[final]
     ...
+
+## Semi-supervised learning
+
+similarity and propagation
+
+ - webkb as SSL problem
+ - experiment with train/test splits and multiple seeds
+
+supervised learning
+
+ - webkb as SL problem
+ - experiment with train/test splits and multiple seeds
+
+relational learning
+
+ - look at linkto.graph classes and see if it's informative
+ - add linkto features
+ - other algorithms?
+
