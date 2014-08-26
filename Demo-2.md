@@ -16,27 +16,15 @@ This is one format for a ProPPR database, called a _graph file_.  A graph file c
 
 you will see all the triples concerning the node r98, which look like this:
 
- hasTerm r98     algorithm
- hasTerm r98     approach
- hasTerm r98     cern
- hasTerm r98     check
- hasTerm r98     comput
- hasTerm r98     construct
- hasTerm r98     content
- hasTerm r98     cornell
- hasTerm r98     date
- hasTerm r98     depart
- hasTerm r98     detect
- hasTerm r98     distribut
- ...
- inDoc   algorithm       r98
- inDoc   approach        r98
- inDoc   cern    r98
- inDoc   check   r98
- inDoc   comput  r98
- inDoc   construct       r98
- inDoc   content r98
- inDoc   cornell r98
- ...
- linkFrom        r98     r237
- linkTo  r237    r98
+    hasTerm r98     algorithm
+    hasTerm r98     approach
+    hasTerm r98     cern
+    hasTerm r98     check
+    hasTerm r98     comput
+    ...
+    inDoc   algorithm       r98
+    inDoc   approach        r98
+    inDoc   cern    r98
+    ...
+    linkFrom        r98     r237
+    linkTo  r237    r98
