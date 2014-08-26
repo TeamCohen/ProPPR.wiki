@@ -140,6 +140,8 @@ which should give you output, in tutorial2.answers, something like the below.  I
 
 ## Semi-supervised learning
 
+To complete:
+
 similarity and propagation
 
  - webkb as SSL problem
