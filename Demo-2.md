@@ -30,3 +30,12 @@ you will see all the triples concerning the node r98, which look like this:
     linkTo  r237    r98
 
 Not to be too mysterious about this, r98 represents a web page, the hasTerm triples are stemmed versions of words extracted from that page, and the linkFrom triples is a hyperlink from r98 to another page, r237.  For every triple, there is an inverse of it (with the relation inDoc or linkTo, and the source and destination nodes swapped).  The purpose of storing both of these is that graph databases are indexed specially: ProPPR will be able to go quickly from a node (like r98) to nodes that it is directly connected (like r237, or the node for the word _algorithm_). 
+
+To submit some queries against this database, edit the file _tutorial1.queries_ to contain
+
+    linkFrom(r98,Parent)                                                            |
+    linkTo(r98,Child)                                                               |
+    hasTerm(r98,Stem)                                                               |
+    inDoc(databas,DocId)  
+
+these      
