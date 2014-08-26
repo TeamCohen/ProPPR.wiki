@@ -1,3 +1,9 @@
 ## Demo 2: Learning and Inference with the WebKB data
 
-TBA
+Before you do this walkthough, you should have ProPPR installed and on your Java classpath.  You'll also want to set up a shell variable that points to the root of the ProPPR installation, so you can call scripts easily: for instance, you might use something like:
+
+ export PROPPR_HOME=~/code/Praprolog
+
+### Inference, Queries, Answers and Provers ###
+
+_Inference_ with ProPPR is our name for using ProPPR to answer _queries_.  To answer queries, you need to supply a _database_, and you will also usually supply a set of _rules_.  To do inference, ProPPR uses something called a _prover_.  There are several implemented provers, with different pros and cons.
