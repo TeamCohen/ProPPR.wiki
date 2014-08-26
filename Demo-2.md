@@ -141,12 +141,17 @@ which should give you output, in tutorial2.answers, something like the below.  I
 To complete: 
 
   - with prover --prover dpr:0.0001:0.1
+  - more complex similarities - eg, tutorial3.rules
   - heuristics for epsilon? timing?
   - should there be a script for comparison of ranks? eg (ppr-dpr)/ppr by rank?
 
 ## Semi-supervised learning
 
 To complete:
+
+true classes
+ - cp classes.graph ~/afs-home/www/proppr
+ - sample seeds and predicted(Y,X1,Y1) :- seed(Y,X0),simDoc(X0,X1),class(X1,Y1).
 
 similarity and propagation
 
