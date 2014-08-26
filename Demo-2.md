@@ -2,17 +2,17 @@
 
 Before you do this walkthough, you should have ProPPR installed and on your Java classpath.  You'll also want to set up a shell variable that points to the root of the ProPPR installation, so you can call scripts easily: for instance, you might use something like:
 
- % export PROPPR_HOME=~/code/Praprolog
+    % export PROPPR_HOME=~/code/Praprolog
 
 ### Inference, Queries, Answers and Provers ###
 
 _Inference_ with ProPPR is our name for using ProPPR to answer _queries_.  To answer queries, you need to supply a _database_, and you will also usually supply a set of _rules_.  To do inference, ProPPR uses something called a _prover_.  There are several implemented provers, with different pros and cons.  We're going to working with a smallish database which was produced from the classic [WebKB dataset](http://www.cs.cmu.edu/~webkb/).  Step one is to download [a copy of that database in the ProPPR format](http://www.cs.cmu.edu/~wcohen/proppr/webkb-full.graph), maybe with
 
- % wget http://www.cs.cmu.edu/~wcohen/proppr/webkb-full.graph
+    % wget http://www.cs.cmu.edu/~wcohen/proppr/webkb-full.graph
 
 This is one format for a ProPPR database, called a _graph file_.  A graph file contains triples, somewhat like RDF triples, consisting of a _relation name_, a _source node_, and a _destination node_.  As an example, if you type
 
- % grep -w r98 webkb-full.graph
+    % grep -w r98 webkb-full.graph
 
 you will see all the triples concerning the node r98, which look like this:
 
