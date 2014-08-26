@@ -85,6 +85,16 @@ Edit the file _tutorial2.rules_ to contain this text:
     simword(Word1,Word2) :- inDoc(Word1,Doc),hasTerm(Doc,Word2).
 
 To read this, think of ":-" as "if" and the comma as "and", and think of variables in the "if" part (i.e., the _body_ of the rule) as existentially quantified: so the rule above says roughly "Word1 and Word2 are similar (i.e., satisfy the _simword_ relation) if there is a document Doc such that Word1 is in the document Doc, and Word2 is term in Doc".
-and type the command
+
+Now type the command
 
     % python $PROPPR_HOME/scripts/rulecompiler.py tutorial2.rules tutorial2.crules
+
+and edit tutorial2.queries to contain
+
+    simword(databas,W)                                                              |
+    simword(exam,W)
+
+and finally submit this command (making sure you modify the _--programFiles_ argument to include the new compiled rule you created):
+
+     % java edu.cmu.ml.praprolog.QueryAnswerer --queries tutorial2.queries --output tutorial2.answers --programFiles webkb-full.graph:tutorial2.crules --prover ppr  
