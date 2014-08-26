@@ -138,6 +138,12 @@ which should give you output, in tutorial2.answers, something like the below.  I
     25      0.006547088944118696    -1=c[final]
     ...
 
+To complete: 
+
+  - with prover --prover dpr:0.0001:0.1
+  - heuristics for epsilon? timing?
+  - should there be a script for comparison of ranks? eg (ppr-dpr)/ppr by rank?
+
 ## Semi-supervised learning
 
 To complete:
