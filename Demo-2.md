@@ -2,7 +2,7 @@
 
 Before you do this walkthough, you should have ProPPR installed and on your Java classpath.  You'll also want to set up a shell variable that points to the root of the ProPPR installation, so you can call scripts easily: for instance, you might use something like:
 
-    % export PROPPR_HOME=~/code/Praprolog
+    export PROPPR_HOME=~/code/Praprolog
 
 ### Inference, Queries, Answers and Provers
 
@@ -35,7 +35,7 @@ Not to be too mysterious about this, r98 represents a web page, the hasTerm trip
 
 A little more exploration: we can find the most frequent terms in this dataset using:
 
-   % grep hasTerm webkb-full.graph | cut -f3 | sort | uniq -c | sort -nr | head -40
+   grep hasTerm webkb-full.graph | cut -f3 | sort | uniq -c | sort -nr | head -40
 
 and if we do, we'll see they are strings like "text", "server", "type", "html", "gmt", "content", and so on - uninformative terms that are probably taken from headers.
 
@@ -50,7 +50,7 @@ To submit some queries against this database, edit the file _tutorial1.queries_ 
 
 Each of these queries is a pattern to match against a database triple, where uppercase identifiers (like X,Y,DocId) are _variables_.  Hence, in each pattern, we have specified the relation and source nodes, and are asking which destinations match the variables.  To answer the queries use this command:
 
-    % java edu.cmu.ml.praprolog.QueryAnswerer --queries tutorial1.queries --output tutorial1.answers --programFiles webkb-full.graph --prover ppr  
+    java edu.cmu.ml.praprolog.QueryAnswerer --queries tutorial1.queries --output tutorial1.answers --programFiles webkb-full.graph --prover ppr  
 
 which will produce output like this:
 
@@ -94,7 +94,7 @@ To read this, think of ":-" as "if" and the comma as "and", and think of variabl
 
 Now type the command
 
-    % python $PROPPR_HOME/scripts/rulecompiler.py tutorial2.rules tutorial2.crules
+    python $PROPPR_HOME/scripts/rulecompiler.py tutorial2.rules tutorial2.crules
 
 and edit tutorial2.queries to contain
 
@@ -103,7 +103,7 @@ and edit tutorial2.queries to contain
 
 and finally submit this command (making sure you modify the _--programFiles_ argument to include the new compiled rule you created):
 
-     % java edu.cmu.ml.praprolog.QueryAnswerer --queries tutorial2.queries --output tutorial2.answers --programFiles webkb-full.graph:tutorial2.crules --prover ppr  
+     java edu.cmu.ml.praprolog.QueryAnswerer --queries tutorial2.queries --output tutorial2.answers --programFiles webkb-full.graph:tutorial2.crules --prover ppr  
 
 which should give you output, in tutorial2.answers, something like the below.  In this case the rankings are a little more interesting.  For "databas", after we slog past the dozen or so most frequent terms, we get recognizable stems, like the stems for "computer science", "systems", and "department", which might be from department home pages; for "exam", we can recognize stems of "instructor", "office hours", "grade", and other course-related terms.
 
