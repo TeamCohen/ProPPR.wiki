@@ -11,6 +11,7 @@
 * [Using Features in ProPPR](https://github.com/TeamCohen/ProPPR/wiki/Using-Features-in-ProPPR): How to pair the right feature with the right program
 * [Best Practices](https://github.com/TeamCohen/ProPPR/wiki/Best-Practices): How do I build a good dataset?
 
-## ProPPR Architecture and Specifications
+## Contributing to ProPPR
 
+* [Commit Checklist](https://github.com/TeamCohen/ProPPR/wiki/Commit-Checklist) How to run tests and avoid breaking the build
 * [Feature Functions Spec](https://github.com/TeamCohen/ProPPR/wiki/Feature-Functions-Spec) Internal specification of feature functions
