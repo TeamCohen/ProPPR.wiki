@@ -15,3 +15,12 @@
 
 * [Commit Checklist](https://github.com/TeamCohen/ProPPR/wiki/Commit-Checklist) How to run tests and avoid breaking the build
 * [Feature Functions Spec](https://github.com/TeamCohen/ProPPR/wiki/Feature-Functions-Spec) Internal specification of feature functions
+
+## Version History
+* Initial python prototype, Winter 2012
+* Initial Java learner, Winter 2012/2013
+* Initial Java prover, Spring 2013
+* Proving revision of python prototype, Summer 2013 (newcomponents etc)
+* Full Java system, Autumn 2013?
+* WAM python prototype, Summer 2014
+* WAM Java system, Autumn 2014
