@@ -1,3 +1,12 @@
+# Reserved Words
+
+The following features are reserved for use by the ProPPR provers:
+* `id(restart)`
+* `id(trueLoop)`
+* `id(trueLoopRestart)`
+* `id(alphaBooster)`
+
+
 # Logic Program Exception
 <code>edu.cmu.ml.praprolog.prove.LogicProgramException: Error converting features of rule ...</code>
 
