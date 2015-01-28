@@ -1,4 +1,4 @@
-# Reserved Words
+# (1.0, 2.0) Reserved Words
 
 The following features are reserved for use by the ProPPR provers:
 * `id(restart)`
@@ -6,8 +6,11 @@ The following features are reserved for use by the ProPPR provers:
 * `id(trueLoopRestart)`
 * `id(alphaBooster)`
 
+# (2.0) QueryAnswerer has output; Grounder does not
 
-# Logic Program Exception
+QueryAnswerer and Grounder do similar things (prover-based inference) but for different purposes. QueryAnswerer lists all the solutions to a query, labelled or not. This output can be used for things like sampling negative examples and computing accuracy metrics. Grounder lists the proof graph for a query, including markers for postive-labeled and negative-labeled solution nodes. This output is generally only used for training. A query that don't hit any of the labeled solutions won't have any effect on the gradient at training time, so Grounder skips queries like these. QueryAnswer doesn't care about labels, so it does print output for these queries.
+
+# (1.0) Logic Program Exception
 <code>edu.cmu.ml.praprolog.prove.LogicProgramException: Error converting features of rule ...</code>
 
 This happens because ProPPR couldn't bind the variables used in the features of a rule. Remember that the variables in a feature must be bound in the **head** of the rule -- the body is too late.
