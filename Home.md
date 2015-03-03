@@ -15,7 +15,7 @@
 ## Contributing to ProPPR
 
 * [Commit Checklist](https://github.com/TeamCohen/ProPPR/wiki/Commit-Checklist) How to run tests and avoid breaking the build
-* [Feature Functions Spec](https://github.com/TeamCohen/ProPPR/wiki/Feature-Functions-Spec) Internal specification of feature functions
+* [API Use Cases](https://github.com/TeamCohen/ProPPR/wiki/API-Use-Cases) In theory, when we make something possible in the API, we'll document it here.
 
 ## Version History
 * Initial python prototype, Winter 2012
@@ -24,4 +24,5 @@
 * Proving revision of python prototype, Summer 2013 (newcomponents etc)
 * Full Java system, Autumn 2013?
 * WAM python prototype, Summer 2014
-* WAM Java system, Autumn 2014
+* WAM Java system, Autumn 2014 (branch:2.0)
+* Optimized SRW math, Winter 2014/2015 (branch:srw2.0)
