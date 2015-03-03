@@ -2,7 +2,9 @@
 
 ## Trace feature weight behavior during training
 
-**Command line option:** `--srw "traceFeature=db(LightweightGraphPlugin,webkb.graph)[:...]"`
+**Command line option:** 
+
+    --srw "traceFeature=db(LightweightGraphPlugin,webkb.graph)[:...]"
 
 **log4j spec:**
 
