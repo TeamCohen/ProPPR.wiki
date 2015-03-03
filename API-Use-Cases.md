@@ -1,5 +1,6 @@
 # Use Cases
 
+* [Write output to disk as they are finished, not as they were read](https://github.com/TeamCohen/ProPPR/wiki/API-Use-Cases#write-output-to-disk-as-they-are-finished-not-as-they-were-read)
 * [Trace weight behavior of a feature during training](https://github.com/TeamCohen/ProPPR/wiki/API-Use-Cases#trace-feature-weight-behavior-during-training)
 
 ## Write output to disk as they are finished, not as they were read
