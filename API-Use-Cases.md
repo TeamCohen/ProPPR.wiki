@@ -1,5 +1,20 @@
 # Use Cases
 
+* [Trace weight behavior of a feature during training](https://github.com/TeamCohen/ProPPR/wiki/API-Use-Cases#trace-feature-weight-behavior-during-training)
+
+## Write output to disk as they are finished, not as they were read
+
+By default, QueryAnswerer and Grounder write output files so that the nth example in the query file is the nth example in the solutions/grounded file, and so on. If your examples vary in complexity, sometimes this causes a pile of finished examples to sit around in memory waiting for a slow example to finish. For example, if query 1 is very slow to compute, and queries 2-16 are very fast to compute, a 16-thread run will begin work on all 16 examples. 15 of the threads will finish, and continue computing queries later on in the file, but nothing will be written to disk until query 1 finishes. If you don't need your output to be in the same order as the query file, you can save memory by enabling reordering.
+
+**Command line option:**
+
+    --order reorder
+
+**How it works:**
+
+The Multithreading harness uses the Futures pattern to manage tasks. Each query generates a "transformer" task and a "cleanup" task, where the output of the transformer is the input to the cleanup. The transformer pool uses #nthreads threads (specified using `--threads`), and the cleanup pool uses only one thread, since letting multiple threads write to disk is problematic. Java guarantees that tasks will be picked up in the order in which they were added to the pool. By default, the cleanup task blocks until the transformer has finished. With `--order reorder`, the cleanup task waits a maximum of 20ms for the transformer to finish, and if it hasn't, it resubmits the cleanup job, placing it at the end of the queue. This frees the cleanup thread to proceed to the next example.
+
+
 ## Trace feature weight behavior during training
 
 **Command line option:** 
