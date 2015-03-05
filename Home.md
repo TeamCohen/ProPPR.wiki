@@ -14,8 +14,8 @@
 
 ## Contributing to ProPPR
 
-* [Commit Checklist](https://github.com/TeamCohen/ProPPR/wiki/Commit-Checklist) How to run tests and avoid breaking the build
-* [API Use Cases](https://github.com/TeamCohen/ProPPR/wiki/API-Use-Cases) In theory, when we make something possible in the API, we'll document it here.
+* [Commit Checklist](https://github.com/TeamCohen/ProPPR/wiki/Commit-Checklist): How to run tests and avoid breaking the build
+* [API Use Cases](https://github.com/TeamCohen/ProPPR/wiki/API-Use-Cases): In theory, when we make something possible in the API, we'll document it here.
 
 ## Version History
 * Initial python prototype, Winter 2012
