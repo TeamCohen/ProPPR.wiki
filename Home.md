@@ -6,6 +6,7 @@
 
 ## Beyond the README
 
+* [Implementation Details](https://github.com/TeamCohen/ProPPR/wiki/Implementation-Details): Parameter Vector and other tricky components
 * [Walkthroughs and Tutorials](https://github.com/TeamCohen/ProPPR/wiki/Walkthroughs): Line-by-line demos
 * [Concepts](https://github.com/TeamCohen/ProPPR/wiki/Concepts): What's a logic program? What's a graph? What's being learned? What are the features?
 * [Using Features in ProPPR](https://github.com/TeamCohen/ProPPR/wiki/Using-Features-in-ProPPR): How to pair the right feature with the right program
