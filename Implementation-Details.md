@@ -13,7 +13,7 @@ ProPPR's implementation of the parameter vector supports multithreaded access. B
 		} catch (InterruptedException e) {}
 	}
 
-where `ConcurrentHashMap.replace` returns true and updates the key if the current value matches oldvalue, and returns false (and doesn't update) otherwise. This means that if a key was updated by another thread after our `get()` but before we could `put()`, the parameter vector remains unpolluted.
+where `ConcurrentHashMap.replace` returns true and updates the key if the current value matches oldvalue, and returns false (and doesn't update) otherwise. This means that if a key was updated by another thread after our `get()` but before we could `put()`, the parameter vector remains unpolluted and retains all updates.
 
 ## Lazy Regularization
 
