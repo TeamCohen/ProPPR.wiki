@@ -1,11 +1,22 @@
 # Table of Contents
 
+* [Adapt duplicate facts checker to larger databases](https://github.com/TeamCohen/ProPPR/wiki/API-Use-Cases#adapt-duplicate-facts-checker-to-larger-databases)
 * [Write output to disk as they are finished, not as they were read](https://github.com/TeamCohen/ProPPR/wiki/API-Use-Cases#write-output-to-disk-as-they-are-finished-not-as-they-were-read)
 * [Trace weight behavior of a feature during training](https://github.com/TeamCohen/ProPPR/wiki/API-Use-Cases#trace-feature-weight-behavior-during-training)
 
 # Use Cases
 
-## Write output to disk as they are finished, not as they were read
+## Adapt duplicate facts checker to larger databases
+
+Duplicate lines in a fact file show up in proof graphs as edges with increased weight, which is usually not what you meant. By default, FactsPlugin (*.facts) and GraphPlugin (*.graph) throw each fact into a bloom filter with a false positive probability of 0.00001 and an estimated size of 1,000,000. This lets them easily check whether a fact has been seen before, without having to store each fact in a lookup-friendly format. If a duplicate fact is detected, it prints an error message and skips the fact. In theory, this means a false positive can result in an incomplete database, but in practice we've yet to run in to this issue.
+
+If you load more then 1M facts, it'll print a message warning you about a greater likelihood of false positives.
+
+You can increase the size of the bloom filter to better accommodate large fact databases using the `--duplicateCheck` option: just set to the number of lines in your fact file. 
+
+Turn off duplicate checking entirely by setting `--duplicateCheck -1`.
+
+## Write outputs to disk as they are finished, not as they were read
 
 By default, QueryAnswerer and Grounder write output files so that the nth example in the query file is the nth example in the solutions/grounded file, and so on. If your examples vary in complexity, sometimes this causes a pile of finished examples to sit around in memory waiting for a slow example to finish. For example, if query 1 is very slow to compute, and queries 2-16 are very fast to compute, a 16-thread run will begin work on all 16 examples. 15 of the threads will finish, and continue computing queries later on in the file, but nothing will be written to disk until query 1 finishes. If you don't need your output to be in the same order as the query file, you can save memory by enabling reordering.
 
