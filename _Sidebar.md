@@ -6,6 +6,7 @@
 * [Using Features in ProPPR](https://github.com/TeamCohen/ProPPR/wiki/Using-Features-in-ProPPR)
 * [Best Practices](https://github.com/TeamCohen/ProPPR/wiki/Best-Practices)
 * [Troubleshooting](https://github.com/TeamCohen/ProPPR/wiki/Troubleshooting)
+* [Tuning ProPPR](https://github.com/TeamCohen/ProPPR/wiki/Tuning)
 
 ### Contributing
 
