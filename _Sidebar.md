@@ -12,3 +12,4 @@
 
 * [Commit Checklist](https://github.com/TeamCohen/ProPPR/wiki/Commit-Checklist)
 * [API Use Cases](https://github.com/TeamCohen/ProPPR/wiki/API-Use-Cases)
+* [External Gradient Tool Specification](https://github.com/TeamCohen/ProPPR/wiki/External-Gradient-Tool-Spec)
