@@ -5,6 +5,7 @@ All code mentions below refer to branch [externalGradientTool](https://github.co
 # Data Types
 
 Graph: `edu.cmu.ml.proppr.graph.ArrayLearningGraph`
+
     // looping through all edges with a particular label:
     ArrayLearningGraph g = ...;
     for (int i=0; i<g.label_feature_id.length; i++) {
