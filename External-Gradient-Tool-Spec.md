@@ -1,0 +1,1 @@
+This will be the spec for a tool which will allow us to "farm out" updates to certain features using a method other than ProPPR's stochastic gradient descent.
