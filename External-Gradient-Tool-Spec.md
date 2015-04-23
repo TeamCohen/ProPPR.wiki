@@ -32,17 +32,16 @@ Gradient: `TIntDoubleMap` where keys are pulled from `g.featureLibrary.getId(fea
 
 ## First round: Make corrections to graph
 
-A worker thread defined by `Trainer` will call `externalGradientTool.updateGraph(in.x.graph)`, retaining the returned `int[]` feature stoplist to pass to `SRW`. (before `Trainer$Train:236@373d20`)
+A worker thread running in `SRW` will call `externalGradientTool.updateGraph(in.x.graph)`, retaining the returned `int[]` feature stoplist. (inside `SRW$SgdExample():370@5531c69`)
 
 Scaffolding required (Katie todos):
-* `Trainer` access to `externalGradientTool`
-* `externalGradientTool` instantiation process in `ModuleConfiguration`
-* Command line syntax for `externalGradientTool` 
+* **DONE** `SRW` access to `externalGradientTool`
+* **BREADCRUMBS** `externalGradientTool` instantiation process in `ModuleConfiguration`
+* **DRAFT** Command line syntax for `externalGradientTool` 
 
 ## Second round: Make corrections to gradient
 
 `SRW` will build the gradient of the parameter vector and then call `externalGradientTool.updateGradient(gradient)`. (before `SRW:330@373d20`)
 
 Scaffolding required (Katie todos):
-* Additional argument to `SRW.trainOnExample` to specify feature stoplist needed at regularization time
-* Feature stoplist passthru to `SRW.gradient` to wipe stoplisted elements back to zero after regularization call on `SRW:285`
+* **DONE** Wipe stoplisted elements back to zero after regularization call on `SRW:285`
