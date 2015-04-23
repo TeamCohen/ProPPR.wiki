@@ -6,7 +6,7 @@ All code mentions below refer to branch [externalGradientTool](https://github.co
 
 ## Proposed New Class
 
-`ExternalGradientTool` (or call it whatever you want)
+`GradientProvider` (or call it whatever you want)
 * defines method `int[] updateGraph(ArrayLearningGraph g)` which modifies `g` in-place and returns a list of feature IDs which should not be regularized
 * defines method `void updateGradient(TIntDoubleMap gradient)` which modifies `gradient` in-place (setting the gradient of externally handled features to 0)
 
