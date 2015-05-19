@@ -1,3 +1,16 @@
+# (2.0) Duplicate fact?
+
+    Why do I get this "Skipping duplicate fact at context_dep_bow.cfacts:4791862: 
+    hasCloseContext  s_155766_15_part10      righttok=accompany"? 
+    
+    I have checked, there is only one line of 
+    hasCloseContext  s_155766_15_part10      righttok=accompany
+    in the .cfacts file.
+
+We use a bloom filter to check for duplicate facts, since unintentional duplicates can cause unexpected results (their weight in the graph gets doubled, or tripled, or...). Since ProPPR does this with a bloom filter and not an exact set-membership check, sometimes we can get false positives (hash collisions). The best thing to do in this case is just turn off duplicate checking.
+
+You can turn off duplicate checking using `--duplicateCheck -1`
+
 # (1.0, 2.0) Reserved Words
 
 The following features are reserved for use by the ProPPR provers:
