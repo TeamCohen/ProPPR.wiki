@@ -1,3 +1,4 @@
+**WARNING: This demo is written for the old (1.0) version of ProPPR, available under the 'working' branch as of 20 May 2015. Updating it to work with 2.0 is on Katie's list, but in the meantime is left as an exercise for the reader :( :( :( [you can use the 2.0 quickstart notes in the README to help]**
 
 This demo starts from a freshly built (`ant clean build`) copy of ProPPR, and assumes basic familiarity with the bash shell.
 
