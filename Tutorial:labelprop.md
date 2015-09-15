@@ -9,7 +9,7 @@ In this tutorial you will learn:
 * how to use tail recursion in ProPPR programs
 * the sequence of `proppr` commands for grounding, visualizing proof graphs, query-answering, and evaluation
 
-This tutorial assumes you are more-or-less familiar with the ProPPR terminology and file types covered in the `textcat` tutorial, so you may want to start there if you're brand new to ProPPR.
+This tutorial assumes you are more-or-less familiar with the ProPPR terminology and file types covered in the [`textcat` tutorial](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:textcat), so you may want to start there if you're brand new to ProPPR.
 
 ## Step 0: Install ProPPR and set up your path
 
