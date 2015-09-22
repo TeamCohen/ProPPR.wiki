@@ -1,5 +1,7 @@
 TODO: Table of Contents w/ links
 
+This tutorial is located in the `benchmarks` branch.
+
 # Label Propagation in ProPPR
 
 In this tutorial you will learn:
