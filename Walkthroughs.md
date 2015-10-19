@@ -10,3 +10,4 @@ These tutorials lie in the `benchmarks` branch.
 
 * [Tutorial 1: textcat](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:textcat) - Fully supervised text classification. Intro to terminology and tools.
 * [Tutorial 2: labelprop](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop) - Semi-supervised text classification using label propagation. Intro to proof graph analysis and tail recursion.
+* [Tutorial 3: structureLearning](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:structureLearning) - a Very Clever use of ProPPR features to accomplish structure learning with an abductive second-order logic.
