@@ -1,3 +1,5 @@
+This tutorial is only functional from the `benchmarks` branch.
+
 # Introduction to Structure Learning in ProPPR
 
 In this tutorial you will learn:
