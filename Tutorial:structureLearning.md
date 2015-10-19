@@ -1,4 +1,4 @@
-# Structure Learning in ProPPR, v1
+# Introduction to Structure Learning in ProPPR
 
 In this tutorial you will learn:
 
