@@ -1,4 +1,4 @@
-This tutorial is only functional from the `benchmarks` branch.
+This tutorial is located in the `benchmarks` branch.
 
 # Introduction to Structure Learning in ProPPR
 
@@ -9,6 +9,20 @@ In this tutorial you will learn:
 * `proppr` syntax for generating gradients
 
 This tutorial assumes you are familiar with ProPPR terminology and file types. If you're brand new to ProPPR, you will want to look over the `textcat` and `labelProp` tutorials.
+
+## Table of Contents
+
+* [Step 0](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:structureLearning#step-0-install-proppr-and-set-up-your-path) - Install ProPPR and set up your path
+* [Step 1](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:structureLearning#step-1-defining-the-task) - Defining the task
+* [Step 2](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:structureLearning#step-2-building-the-database) - Building the database
+* [Step 2.1](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:structureLearning#step-2.1-generating-the-base-kb) - Generating the base KB
+* [Step 2.2](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:structureLearning#step-2.2-generating-incomplete-kbs) - Generating incomplete KBs
+* [Step 3](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:structureLearning#step-3-writing-the-rules-file) - Writing the rules file
+* [Step 4](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:structureLearning#step-4-generating-the-gradient) - Generating the gradient
+* [Step 5](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:structureLearning#step-5-using-the-gradient-to-generate-rules) - Using the gradient to generate rules
+* [Step 6](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:structureLearning#step-6-using-the-generated-rules-to-answer-queries) - Using the generated rules to answer queries
+* [Step 7](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:structureLearning#step-7-repeatability-using-a-makefile) - Repeatability using a Makefile
+
 
 ## Step 0: Install ProPPR and set up your path
 
