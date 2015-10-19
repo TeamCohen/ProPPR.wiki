@@ -1,5 +1,3 @@
-TODO: Table of Contents w/ links
-
 This tutorial is located in the `benchmarks` branch.
 
 # Text Categorization in ProPPR
@@ -10,6 +8,14 @@ In this tutorial you will learn:
 * common ProPPR input file types
 * common ProPPR output file types
 * the sequence of `proppr` commands for query answering, training, and evaluation.
+
+## Table of Contents
+* [Step 0](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:textcat#step-0-install-proppr-and-set-up-your-path) - Install ProPPR and set up your path
+* [Step 1](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:textcat#step-1-building-the-database) - Building the database
+* [Step 2](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:textcat#step-2-writing-the-proppr-program) - Writing the ProPPR program
+* [Step 3](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:textcat#step-3-answering-queries) - Answering queries
+* [Step 4](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:textcat#step-4-training) - Training
+* [Step 5](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:textcat#step-5-testing-&-evaluation) - Testing & Evaluation
 
 
 ## Step 0: Install ProPPR and set up your path
