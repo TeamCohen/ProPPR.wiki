@@ -1,5 +1,3 @@
-TODO: Table of Contents w/ links
-
 This tutorial is located in the `benchmarks` branch.
 
 # Label Propagation in ProPPR
@@ -12,6 +10,21 @@ In this tutorial you will learn:
 * the sequence of `proppr` commands for grounding, visualizing proof graphs, query-answering, and evaluation
 
 This tutorial assumes you are more-or-less familiar with the ProPPR terminology and file types covered in the [`textcat` tutorial](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:textcat), so you may want to start there if you're brand new to ProPPR.
+
+## Table of Contents
+
+* [Step 0](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop#step-0-install-proppr-and-set-up-your-path) - Install ProPPR and set up your path
+* [Step 1](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop#step-1-defining-the-task) - Defining the task
+* [Step 2](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop#step-2-building-the-database) - Building the database
+* [Step 3a](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop#step-3a-writing-the-proppr-program) - Writing the ProPPR program
+* [Step 4a](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop#step-4a-generating-query-groundings) - Generating query groundings
+* [Step 5a](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop#step-5a-troubleshooting) - Troubleshooting
+* [Step 3b](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop#step-3b-revising-the-program) - Revising the program
+* [Step 4b](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop#step-4b-generating-revised-groundings) - Generating revised groundings
+* [Step 5b](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop#step-5b-comparing-groundings) - Comparing groundings
+* [Step 6](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop#step-6-answering-queries) - Answering queries
+* [Step 7](https://github.com/TeamCohen/ProPPR/wiki/Tutorial:labelprop#step-7-evaluation) - Evaluation
+
 
 ## Step 0: Install ProPPR and set up your path
 
