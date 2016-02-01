@@ -1,3 +1,32 @@
+# (2.0) `db` features at test time
+
+    If I have train.cfacts, and then after training, I have:
+        db(FactsPlugin,train.cfacts)    3.5
+    During testing, we only use test.cfacts in the program, and train.cfacts is not observed. 
+    In this case, will the system understand that the db rule has a weight of 3.5?
+
+Alas, no. If the output params file has
+
+    db(FactsPlugin,train.cfacts)    3.5
+
+and you want to use that params file on a dataset with a different file in place of train.cfacts, you'll want to edit the params file. I usually duplicate the feature, so it has
+
+    db(FactsPlugin,train.cfacts)    3.5
+    db(FactsPlugin,test.cfacts)    3.5
+
+and the params file can still be run on the original training set.
+
+Here is a script that will duplicate the training feature to testing, as above, and print to stdout so you can check it:
+
+    $ sed '/train.cfacts/ {p;s/train/test/}' params.wts | less
+
+This one will make the same change and save it back to params.wts:
+
+    $ sed -i '/train.cfacts/ {p;s/train/test/}' params.wts
+
+The reason ProPPR doesn't just automatically do this is that it learns a different weight for each database file. This lets you learn a different confidence level for different databases, for example if you keep a file for each provenance source, or a file for each relation. Inarguably useful, but it does make distinguishing between training and test database files awkward.
+
+
 # (2.0) Duplicate fact?
 
     Why do I get this "Skipping duplicate fact at context_dep_bow.cfacts:4791862: 
