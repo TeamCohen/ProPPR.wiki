@@ -1,3 +1,5 @@
+*Warning: Converting this tutorial to use `proppr` macros instead of running gradients by hand seems to have lost us ~20 points of MAP. I'm working on tracking it down. -katie*
+
 # Introduction to Structure Learning in ProPPR
 
 In this tutorial you will learn:
