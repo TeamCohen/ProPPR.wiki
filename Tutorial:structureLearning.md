@@ -1,4 +1,4 @@
-*Warning: Converting this tutorial to use `proppr` macros instead of running gradients by hand seems to have lost us ~20 points of MAP. I'm working on tracking it down. -katie*
+*Warning: Converting this tutorial to use `proppr` macros instead of running gradients by hand seems to have lost us ~20 points of MAP on some runs. It seems to be sensitive to the SRW random seed. Regardless, the differences shake out if you use the iterated structure learner (`sl-train`) instead of the single-shot version. -katie*
 
 # Introduction to Structure Learning in ProPPR
 
